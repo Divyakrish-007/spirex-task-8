@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quiz App</title>
+
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Quiz Card */
+        .quiz-container {
+            background-color: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b4bdb;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* Questions */
+        .question {
+            margin-bottom: 22px;
+            padding: 15px;
+            background-color: #f7f7ff;
+            border-radius: 10px;
+        }
+
+        .question h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        /* Options */
+        .option {
+            display: block;
+            padding: 9px;
+            margin: 5px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background-color: #e3e0ff;
+        }
+
+        .option input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background-color: #5b4bdb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #4032ae;
+        }
+
+        #restartBtn {
+            background-color: #28a745;
+            display: none;
+        }
+
+        #restartBtn:hover {
+            background-color: #1e7e34;
+        }
+
+        /* Result */
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .quiz-container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .question h3 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-container">
+
+        <h1>My Quiz App</h1>
+        <p class="subtitle">Test Your Knowledge!</p>
+
+        <form id="quizForm">
+
+            <!-- Question 1 -->
+            <div class="question">
+                <h3>1. Which language is used to style a webpage?</h3>
+
+                <label class="option">
+                    <input type="radio" name="q1" value="HTML">
+                    A) HTML
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q1" value="CSS">
+                    B) CSS
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q1" value="Python">
+                    C) Python
+                </label>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <h3>2. Which language is used to create webpage structure?</h3>
+
+                <label class="option">
+                    <input type="radio" name="q2" value="HTML">
+                    A) HTML
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q2" value="Java">
+                    B) Java
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q2" value="CSS">
+                    C) CSS
+                </label>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <h3>3. Which language makes a webpage interactive?</h3>
+
+                <label class="option">
+                    <input type="radio" name="q3" value="JavaScript">
+                    A) JavaScript
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q3" value="HTML">
+                    B) HTML
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q3" value="SQL">
+                    C) SQL
+                </label>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <h3>4. Which tag is used to create a hyperlink?</h3>
+
+                <label class="option">
+                    <input type="radio" name="q4" value="p">
+                    A) &lt;p&gt;
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q4" value="a">
+                    B) &lt;a&gt;
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q4" value="h1">
+                    C) &lt;h1&gt;
+                </label>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <h3>5. Which CSS property changes text color?</h3>
+
+                <label class="option">
+                    <input type="radio" name="q5" value="background">
+                    A) background
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q5" value="margin">
+                    B) margin
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q5" value="color">
+                    C) color
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                Submit Quiz
+            </button>
+
+        </form>
+
+        <!-- Result Display -->
+        <div id="result"></div>
+
+        <!-- Restart Button -->
+        <button id="restartBtn" type="button">
+            Restart Quiz
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get HTML Elements
+        const quizForm = document.getElementById("quizForm");
+        const result = document.getElementById("result");
+        const restartBtn = document.getElementById("restartBtn");
+
+        // Correct Answers
+        const correctAnswers = {
+            q1: "CSS",
+            q2: "HTML",
+            q3: "JavaScript",
+            q4: "a",
+            q5: "color"
+        };
+
+        // Submit Quiz Event
+        quizForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let score = 0;
+            let answered = 0;
+
+            // Check Answers
+            for (let question in correctAnswers) {
+
+                const selectedAnswer = document.querySelector(
+                    'input[name="' + question + '"]:checked'
+                );
+
+                if (selectedAnswer) {
+                    answered++;
+
+                    if (selectedAnswer.value === correctAnswers[question]) {
+                        score++;
+                    }
+                }
+            }
+
+            // Check if all questions are answered
+            if (answered < 5) {
+                result.style.color = "red";
+                result.textContent =
+                    "Please answer all 5 questions before submitting!";
+                return;
+            }
+
+            // Display Final Score
+            result.style.color = "#333";
+            result.innerHTML =
+                "Your Score: " + score + "/5<br>";
+
+            // Display Message
+            if (score >= 4) {
+                result.innerHTML += "Excellent! Great Job!";
+                result.style.color = "green";
+            }
+            else if (score >= 2) {
+                result.innerHTML += "Good Try! Keep Practicing!";
+                result.style.color = "orange";
+            }
+            else {
+                result.innerHTML += "Keep Learning! You Can Do It!";
+                result.style.color = "red";
+            }
+
+            // Hide Submit and show Restart
+            document.getElementById("submitBtn").style.display = "none";
+            restartBtn.style.display = "block";
+
+        });
+
+        // Restart Quiz
+        restartBtn.addEventListener("click", function() {
+
+            quizForm.reset();
+
+            result.textContent = "";
+
+            document.getElementById("submitBtn").style.display = "block";
+
+            restartBtn.style.display = "none";
+
+        });
+
+    </script>
+
+</body>
+</html>
